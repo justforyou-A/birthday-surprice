@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="theme-color" content="#fff2f5" />
+  <title>Happy 22nd Birthday, Ameesha</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;1,400&family=Parisienne&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Poppins:wght@400;500;600&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Soft Watercolor Blush & Champagne Background Glows -->
+  <div class="bg-auras" aria-hidden="true">
+    <span class="aura aura-1"></span>
+    <span class="aura aura-2"></span>
+    <span class="aura aura-3"></span>
+  </div>
+
+  <canvas id="ambient-canvas" aria-hidden="true"></canvas>
+  <div id="balloon-layer" class="balloon-layer" aria-hidden="true"></div>
+  <canvas id="confetti-canvas" aria-hidden="true"></canvas>
+
+  <!-- Subtle Top Chapter Progress -->
+  <header class="top-bar">
+    <nav class="chapter-dots" aria-label="Progress">
+      <span class="chapter-dot is-active" data-step="lock"></span>
+      <span class="chapter-dot" data-step="cake"></span>
+      <span class="chapter-dot" data-step="question"></span>
+      <span class="chapter-dot" data-step="gift"></span>
+      <span class="chapter-dot" data-step="finale"></span>
+    </nav>
+  </header>
+
+  <main id="app" class="app-shell">
+    <!-- =========================================================
+         SCREEN 1: SECRET CODE LOCK (1113)
+         ========================================================= -->
+    <section id="screen-lock" class="screen active" aria-labelledby="lock-title">
+      <div class="editorial-flow lock-flow">
+        <div class="crest-wrap" aria-hidden="true">
+          <svg class="crest-svg" viewBox="0 0 88 88" fill="none">
+            <circle cx="44" cy="44" r="39" stroke="url(#champagneStroke)" stroke-width="1" stroke-dasharray="3 4" />
+            <circle cx="44" cy="44" r="31" stroke="rgba(225,29,72,0.18)" stroke-width="1" />
+            <path
+              d="M44 58s-13-8.5-13-17.8C31 35.3 34.7 32 38.9 32c2.5 0 4.3 1.2 5.1 2.7.8-1.5 2.6-2.7 5.1-2.7 4.2 0 7.9 3.3 7.9 8.2C57 49.5 44 58 44 58z"
+              fill="url(#roseHeartFill)"
+            />
+            <defs>
+              <linearGradient id="champagneStroke" x1="5" y1="5" x2="83" y2="83" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#e5b98b" />
+                <stop offset="1" stop-color="#f472b6" />
+              </linearGradient>
+              <linearGradient id="roseHeartFill" x1="31" y1="32" x2="57" y2="58" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#fb7185" />
+                <stop offset="1" stop-color="#be123c" />
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+
+        <p class="eyebrow">For <span class="js-name gold-name">Ameesha</span></p>
+        <h1 id="lock-title" class="serif-title">You already know the code</h1>
+        <p class="subtitle">Two dates. Mine and yours.</p>
+
+        <div id="pin-dots" class="pin-dots" role="status" aria-label="Entered code digits">
+          <span class="pin-dot"></span>
+          <span class="pin-dot"></span>
+          <span class="pin-dot"></span>
+          <span class="pin-dot"></span>
+        </div>
+
+        <p id="lock-feedback" class="lock-feedback" aria-live="polite"></p>
+
+        <div class="keypad" role="group" aria-label="Numeric keypad">
+          <button type="button" class="key-btn" data-key="1">1</button>
+          <button type="button" class="key-btn" data-key="2">2</button>
+          <button type="button" class="key-btn" data-key="3">3</button>
+          <button type="button" class="key-btn" data-key="4">4</button>
+          <button type="button" class="key-btn" data-key="5">5</button>
+          <button type="button" class="key-btn" data-key="6">6</button>
+          <button type="button" class="key-btn" data-key="7">7</button>
+          <button type="button" class="key-btn" data-key="8">8</button>
+          <button type="button" class="key-btn" data-key="9">9</button>
+          <button type="button" class="key-btn key-action" id="hint-btn" aria-label="Show hint">Hint</button>
+          <button type="button" class="key-btn" data-key="0">0</button>
+          <button type="button" class="key-btn key-action" id="backspace-btn" aria-label="Delete digit">⌫</button>
+        </div>
+
+        <p id="hint-text" class="hint-text hidden">My birthday + your birthday, put together.</p>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SCREEN 2: REAL LUXURY 22ND CAKE + ANIMATIONS + CUTTING
+         ========================================================= -->
+    <section id="screen-cake" class="screen" aria-labelledby="cake-title">
+      <div class="editorial-flow">
+        <span class="festive-pill">Chapter 22 ✨</span>
+        <h1 id="cake-title" class="serif-title">
+          Happy 22nd Birthday, <span class="js-name gold-name">Ameesha</span>
+        </h1>
+        <p id="cake-prompt" class="subtitle">Close your eyes, make a wish, and tap each candle</p>
+
+        <div id="cake-stage" class="arch-portrait cake-arch">
+          <div class="arch-inner cake-photo-stage">
+            <img
+              src="assets/cake.jpg"
+              alt="Blush pink and gold 22nd birthday cake with five candles"
+              class="cake-photo"
+              decoding="async"
+            />
+
+            <!-- Subtle Golden Light Shimmer Sweep -->
+            <span class="cake-shimmer-sweep" aria-hidden="true"></span>
+
+            <!-- Topper "22" Shimmer Sparks -->
+            <span class="topper-spark s1" aria-hidden="true">✦</span>
+            <span class="topper-spark s2" aria-hidden="true">✦</span>
+            <span class="topper-spark s3" aria-hidden="true">✦</span>
+
+            <!-- Elegant Cake Plaque with Ameesha's Name -->
+            <span class="cake-name-ribbon js-name" aria-hidden="true">Ameesha</span>
+
+            <!-- 5 Interactive Flame Hotspots Aligned to Real Candle Wicks -->
+            <button
+              type="button"
+              class="candle-hotspot is-lit"
+              data-candle="0"
+              style="left: 34.46%; top: 29.17%;"
+              aria-label="Blow out candle 1"
+            >
+              <span class="flame-aura"></span>
+              <span class="live-flame"><span class="flame-core"></span></span>
+              <span class="smoke-wisp"></span>
+            </button>
+
+            <button
+              type="button"
+              class="candle-hotspot is-lit"
+              data-candle="1"
+              style="left: 40.37%; top: 29.6%;"
+              aria-label="Blow out candle 2"
+            >
+              <span class="flame-aura"></span>
+              <span class="live-flame"><span class="flame-core"></span></span>
+              <span class="smoke-wisp"></span>
+            </button>
+
+            <button
+              type="button"
+              class="candle-hotspot is-lit"
+              data-candle="2"
+              style="left: 49.84%; top: 29.69%;"
+              aria-label="Blow out candle 3"
+            >
+              <span class="flame-aura"></span>
+              <span class="live-flame"><span class="flame-core"></span></span>
+              <span class="smoke-wisp"></span>
+            </button>
+
+            <button
+              type="button"
+              class="candle-hotspot is-lit"
+              data-candle="3"
+              style="left: 59.22%; top: 29.51%;"
+              aria-label="Blow out candle 4"
+            >
+              <span class="flame-aura"></span>
+              <span class="live-flame"><span class="flame-core"></span></span>
+              <span class="smoke-wisp"></span>
+            </button>
+
+            <button
+              type="button"
+              class="candle-hotspot is-lit"
+              data-candle="4"
+              style="left: 65.28%; top: 28.99%;"
+              aria-label="Blow out candle 5"
+            >
+              <span class="flame-aura"></span>
+              <span class="live-flame"><span class="flame-core"></span></span>
+              <span class="smoke-wisp"></span>
+            </button>
+
+            <!-- Golden Cake Knife & Slice Trail Overlay (After Blowing Out Candles) -->
+            <div id="cake-knife-overlay" class="cake-knife-overlay hidden" aria-hidden="true">
+              <svg class="knife-svg" viewBox="0 0 120 40" fill="none">
+                <defs>
+                  <linearGradient id="realKnifeBlade" x1="0" y1="0" x2="1" y2="0">
+                    <stop offset="0%" stop-color="#f8fafc" />
+                    <stop offset="65%" stop-color="#e2e8f0" />
+                    <stop offset="100%" stop-color="#cbd5e1" />
+                  </linearGradient>
+                  <linearGradient id="realKnifeHandle" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#fb7185" />
+                    <stop offset="100%" stop-color="#9f1239" />
+                  </linearGradient>
+                </defs>
+                <path d="M42 14 L112 10 C118 10, 120 18, 110 23 L42 25 Z" fill="url(#realKnifeBlade)" stroke="#94a3b8" stroke-width="0.8" />
+                <rect x="4" y="12" width="40" height="14" rx="7" fill="url(#realKnifeHandle)" />
+                <circle cx="38" cy="19" r="2.2" fill="#fde68a" />
+              </svg>
+            </div>
+            <span id="cake-cut-seam" class="cake-cut-seam hidden" aria-hidden="true"></span>
+          </div>
+        </div>
+
+        <p id="candle-status" class="candle-status">5 candles glowing — tap the flames</p>
+
+        <button id="cut-cake-btn" type="button" class="primary-btn cut-cake-btn hidden">
+          Cut the Cake 🍰
+        </button>
+
+        <div id="cake-wish-done" class="wish-done wish-card hidden">
+          <span class="wish-age-badge">22 ✨</span>
+          <h2 class="wish-headline">
+            Happy 22nd, <span class="js-name gold-name">Ameesha</span>! ❤️
+          </h2>
+          <p class="wish-subline">May every wish you just made find its way to you.</p>
+          <p class="wish-subline wish-highlight">
+            A new year of your life, a thousand new reasons to smile. 🦋
+          </p>
+          <button id="to-question-btn" type="button" class="primary-btn">
+            One More Surprise →
+          </button>
+          <p class="wish-footnote">Made with love, just for you ❤️</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SCREEN 3: CUTE QUESTION (YES / NO)
+         ========================================================= -->
+    <section id="screen-question" class="screen" aria-labelledby="question-title">
+      <div class="editorial-flow question-flow">
+        <div class="cute-heart-orbit" aria-hidden="true">
+          <span class="orbit-ring"></span>
+          <span class="orbit-heart main-heart">♥</span>
+          <span class="orbit-heart mini-1">✦</span>
+          <span class="orbit-heart mini-2">♥</span>
+        </div>
+
+        <p class="eyebrow">One honest question first</p>
+        <h1 id="question-title" class="serif-title">Will you spend your next birthday with me too?</h1>
+
+        <p id="no-tease" class="no-tease" aria-live="polite"></p>
+
+        <div id="choice-arena" class="choice-arena">
+          <button id="btn-yes" type="button" class="primary-btn yes-btn">Yes, of course</button>
+          <button id="btn-no" type="button" class="pearl-btn no-btn">No</button>
+        </div>
+
+        <div id="yes-celebration" class="yes-celebration hidden">
+          <p class="wish-message">Haha mujy pta tha tum yahi select kro ge 😁</p>
+          <button id="to-gift-btn" type="button" class="primary-btn">
+            Open your gift →
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SCREEN 4: VELVET GIFT BOX -> ROSE BOUQUET -> LETTER
+         ========================================================= -->
+    <section id="screen-gift" class="screen" aria-labelledby="gift-title">
+      <!-- Stage A: Real Velvet Gift Box -->
+      <div id="gift-box-stage" class="editorial-flow gift-stage">
+        <p class="eyebrow">For you, <span class="js-name gold-name">Ameesha</span></p>
+        <h1 id="gift-title" class="serif-title">I got something for you</h1>
+        <p id="gift-tap-prompt" class="subtitle">Tap the box to unwrap (3 taps left)</p>
+
+        <button id="gift-box-btn" class="gift-box-btn" type="button" aria-label="Tap to unwrap gift box">
+          <span class="gift-glow" aria-hidden="true"></span>
+          <img
+            src="assets/giftbox.jpg"
+            alt="Blush velvet gift box tied with a champagne-gold satin bow"
+            class="giftbox-photo"
+            decoding="async"
+          />
+        </button>
+      </div>
+
+      <!-- Stage B: Realistic Rose Bouquet + Luxury Wax-Sealed Envelope -->
+      <div id="bouquet-stage" class="editorial-flow bouquet-stage hidden">
+        <div class="arch-portrait bouquet-arch">
+          <div class="arch-inner">
+            <img
+              src="assets/bouquet.jpg"
+              alt="Fresh red and blush pink garden roses bouquet with satin ribbon"
+              class="bouquet-photo"
+              decoding="async"
+            />
+            <span class="bouquet-spark bs1" aria-hidden="true">✦</span>
+            <span class="bouquet-spark bs2" aria-hidden="true">✦</span>
+          </div>
+        </div>
+
+        <button id="open-letter-btn" class="envelope-btn" type="button" aria-label="Tap to open letter">
+          <span class="envelope-card-peek" aria-hidden="true">
+            <span class="peek-line"></span>
+            <span class="peek-line short"></span>
+          </span>
+          <span class="envelope-pocket" aria-hidden="true"></span>
+          <span class="envelope-flap" aria-hidden="true"></span>
+          <span class="envelope-body">
+            <span class="wax-seal">A</span>
+            <span class="envelope-label">Tap to open</span>
+          </span>
+        </button>
+      </div>
+
+      <!-- Stage C: Luxury Stationery Letter + VIP Birthday Voucher -->
+      <div id="letter-stage" class="letter-stage hidden">
+        <article class="letter-paper">
+          <div class="letter-inner-frame">
+            <!-- Delicate Gold Corner Ornaments -->
+            <svg class="corner-ornament tl" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+              <path d="M2 28 V8 Q2 2 8 2 H28" stroke="#d4a373" stroke-width="1.2" />
+              <circle cx="8" cy="8" r="2" fill="#e5b98b" />
+            </svg>
+            <svg class="corner-ornament br" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+              <path d="M34 8 V28 Q34 34 28 34 H8" stroke="#d4a373" stroke-width="1.2" />
+              <circle cx="28" cy="28" r="2" fill="#e5b98b" />
+            </svg>
+
+            <div class="letter-header">
+              <img src="assets/bouquet.jpg" alt="" class="letter-rose-thumb" aria-hidden="true" />
+              <div class="letter-header-text">
+                <p class="letter-to">For <span class="js-name gold-name">Ameesha</span></p>
+                <span class="letter-subdate">On her 22nd • 11.13</span>
+              </div>
+            </div>
+
+            <div id="letter-body" class="letter-body" aria-live="polite"></div>
+
+            <div class="letter-footer">
+              <span class="letter-watermark" aria-hidden="true">22</span>
+              <p id="letter-signature" class="letter-signature hidden"></p>
+            </div>
+
+            <button id="reveal-all-btn" type="button" class="text-link-btn">
+              Show full letter now
+            </button>
+          </div>
+        </article>
+
+        <!-- Luxury Perforated Birthday Promise Voucher -->
+        <div id="scratch-section" class="scratch-section hidden">
+          <p class="eyebrow">One Last Little Thing ❤️</p>
+          <p class="scratch-hint">Scratch the gold foil with your finger ✨</p>
+          <div id="voucher-ticket" class="voucher-ticket">
+            <div class="voucher-stub" aria-hidden="true">
+              <span class="stub-num">22</span>
+              <span class="stub-label">BIRTHDAY PROMISE</span>
+            </div>
+            <div class="voucher-main">
+              <div class="scratch-reveal">
+                <strong id="coupon-title">Birthday Promise</strong>
+                <span id="coupon-text"></span>
+                <span id="coupon-signoff" class="voucher-signoff">Always Yours ♥</span>
+                <em id="voucher-valid" class="voucher-valid hidden">Valid Forever</em>
+              </div>
+              <canvas id="scratch-canvas" class="scratch-canvas" width="290" height="220"></canvas>
+            </div>
+          </div>
+        </div>
+
+        <div id="final-actions" class="final-actions hidden">
+          <button id="to-finale-btn" type="button" class="primary-btn">
+            Did you like my birthday wish? Tap here ❤️
+          </button>
+          <button id="replay-btn" type="button" class="replay-link">Replay from start</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SCREEN 5: LITTLE DOOR + CUTE KITTY WITH POSTER FINALE
+         ========================================================= -->
+    <section id="screen-finale" class="screen" aria-labelledby="finale-poster-title">
+      <div class="editorial-flow finale-flow">
+        <p class="eyebrow">Knock knock...</p>
+
+        <div class="door-scene">
+          <!-- Arched Fairy Doorway + Warm Interior Glow -->
+          <div class="door-arch-frame">
+            <div class="door-interior">
+              <span class="door-glow" aria-hidden="true"></span>
+            </div>
+
+            <!-- 3D Swinging Little Door -->
+            <div class="tiny-door" aria-hidden="true">
+              <div class="door-panel-top"></div>
+              <div class="door-wreath">✿</div>
+              <div class="door-panel-bottom"></div>
+              <span class="door-knob"></span>
+            </div>
+          </div>
+
+          <!-- Cute Fluffy Kitty Stepping Out -->
+          <div class="kitty-actor" aria-hidden="true">
+            <svg class="kitty-svg" viewBox="0 0 200 175" fill="none">
+              <defs>
+                <radialGradient id="kittyFur" cx="45%" cy="35%" r="65%">
+                  <stop offset="0%" stop-color="#ffffff" />
+                  <stop offset="72%" stop-color="#fff4f6" />
+                  <stop offset="100%" stop-color="#fde2e8" />
+                </radialGradient>
+                <linearGradient id="kittyBow" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#fb7185" />
+                  <stop offset="100%" stop-color="#be123c" />
+                </linearGradient>
+              </defs>
+
+              <!-- Soft floor shadow -->
+              <ellipse cx="100" cy="162" rx="46" ry="8" fill="rgba(136, 19, 55, 0.14)" />
+
+              <!-- Wagging Fluffy Tail -->
+              <path
+                class="kitty-tail"
+                d="M132 142 Q165 135 162 108 Q160 94 148 98"
+                stroke="#fff6f8"
+                stroke-width="13"
+                stroke-linecap="round"
+                fill="none"
+              />
+              <path
+                class="kitty-tail"
+                d="M132 142 Q165 135 162 108 Q160 94 148 98"
+                stroke="#f5c6d2"
+                stroke-width="13"
+                stroke-linecap="round"
+                fill="none"
+                opacity="0.25"
+              />
+
+              <!-- Kitty Body -->
+              <ellipse cx="100" cy="134" rx="34" ry="29" fill="url(#kittyFur)" stroke="#f5c6d2" stroke-width="1.5" />
+
+              <!-- Cute Ears -->
+              <path d="M56 64 L48 22 L84 44 Z" fill="url(#kittyFur)" stroke="#f5c6d2" stroke-width="1.5" stroke-linejoin="round" />
+              <path d="M60 58 L55 31 L78 45 Z" fill="#fda4af" opacity="0.65" />
+
+              <path d="M144 64 L152 22 L116 44 Z" fill="url(#kittyFur)" stroke="#f5c6d2" stroke-width="1.5" stroke-linejoin="round" />
+              <path d="M140 58 L145 31 L122 45 Z" fill="#fda4af" opacity="0.65" />
+
+              <!-- Kitty Head -->
+              <ellipse cx="100" cy="74" rx="48" ry="40" fill="url(#kittyFur)" stroke="#f5c6d2" stroke-width="1.5" />
+
+              <!-- Pink Bow on Right Ear -->
+              <g transform="translate(133 36) rotate(18)">
+                <path d="M0 0 L-13 -7 L-11 7 Z" fill="url(#kittyBow)" />
+                <path d="M0 0 L13 -7 L11 7 Z" fill="url(#kittyBow)" />
+                <circle cx="0" cy="0" r="4" fill="#fde68a" />
+              </g>
+
+              <!-- Rosy Cheeks -->
+              <ellipse cx="67" cy="83" rx="8" ry="4.5" fill="#fda4af" opacity="0.55" />
+              <ellipse cx="133" cy="83" rx="8" ry="4.5" fill="#fda4af" opacity="0.55" />
+
+              <!-- Big Sparkling Eyes (Blink Animation) -->
+              <g class="kitty-eyes">
+                <g transform="translate(79 71)">
+                  <ellipse cx="0" cy="0" rx="6.5" ry="7.8" fill="#3c1624" />
+                  <circle cx="-2.2" cy="-2.8" r="2.3" fill="#ffffff" />
+                  <circle cx="2" cy="2.5" r="1.1" fill="#ffffff" opacity="0.85" />
+                </g>
+                <g transform="translate(121 71)">
+                  <ellipse cx="0" cy="0" rx="6.5" ry="7.8" fill="#3c1624" />
+                  <circle cx="-2.2" cy="-2.8" r="2.3" fill="#ffffff" />
+                  <circle cx="2" cy="2.5" r="1.1" fill="#ffffff" opacity="0.85" />
+                </g>
+              </g>
+
+              <!-- Cute Nose & Smile -->
+              <path d="M96 81 L104 81 L100 86 Z" fill="#fb7185" />
+              <path d="M92 89 Q96 93 100 88 Q104 93 108 89" stroke="#7b2040" stroke-width="1.8" stroke-linecap="round" fill="none" />
+
+              <!-- Whiskers -->
+              <g stroke="#d4a373" stroke-width="1.2" stroke-linecap="round" opacity="0.75">
+                <line x1="42" y1="74" x2="58" y2="77" />
+                <line x1="40" y1="83" x2="57" y2="83" />
+                <line x1="158" y1="74" x2="142" y2="77" />
+                <line x1="160" y1="83" x2="143" y2="83" />
+              </g>
+
+              <!-- Cute Front Paws Holding Poster Edges -->
+              <ellipse cx="64" cy="122" rx="11" ry="9" fill="#ffffff" stroke="#f5c6d2" stroke-width="1.5" />
+              <ellipse cx="136" cy="122" rx="11" ry="9" fill="#ffffff" stroke="#f5c6d2" stroke-width="1.5" />
+            </svg>
+          </div>
+
+          <!-- Unfurling Poster Held by Kitty -->
+          <div id="kitty-poster" class="kitty-poster">
+            <span class="poster-rod top-rod" aria-hidden="true"></span>
+            <div class="poster-sheet">
+              <span class="poster-eyebrow">🐾 For You</span>
+              <h2 id="finale-poster-title" class="poster-title">
+                Once Again,<br />
+                <span class="gold-name">Happy Birthday, My Love</span> ❤️
+              </h2>
+            </div>
+            <span class="poster-rod bottom-rod" aria-hidden="true"></span>
+          </div>
+        </div>
+
+        <div class="finale-actions">
+          <button id="finale-replay-btn" type="button" class="pearl-btn">Replay from start</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Subtle Scroll-Down Hint when content extends below mobile screen -->
+  <button id="scroll-cue" class="scroll-cue hidden" type="button" aria-label="Scroll down">
+    ↓ Scroll
+  </button>
+
+  <script src="config.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
